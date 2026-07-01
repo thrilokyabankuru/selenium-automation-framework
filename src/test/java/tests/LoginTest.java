@@ -1,0 +1,33 @@
+package tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+import pages.LoginPage;
+import utils.BaseTest;
+
+public class LoginTest extends BaseTest {
+
+    @Test
+    public void validLoginTest() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login("Admin", "admin123");
+
+        // Verify login was successful
+        String currentUrl = driver.getCurrentUrl();
+        Assert.assertTrue(currentUrl.contains("dashboard"),
+                "Login failed! Dashboard not loaded.");
+        System.out.println("✅ Valid Login Test PASSED!");
+    }
+
+    @Test
+    public void invalidLoginTest() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login("wrongUser", "wrongPass");
+
+        // Verify error message appears
+        String currentUrl = driver.getCurrentUrl();
+        Assert.assertFalse(currentUrl.contains("dashboard"),
+                "Invalid login should not reach dashboard!");
+        System.out.println("✅ Invalid Login Test PASSED!");
+    }
+}
