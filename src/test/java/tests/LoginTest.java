@@ -10,7 +10,9 @@ public class LoginTest extends BaseTest {
     @Test
     public void validLoginTest() {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.login("Admin", "admin123");
+        loginPage.login(
+                config.getProperty("username"),// reads "Admin" from config
+                config.getProperty("password"));  // reads "admin123" from config
 
         // Verify login was successful
         String currentUrl = driver.getCurrentUrl();
