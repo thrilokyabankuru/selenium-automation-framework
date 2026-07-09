@@ -32,4 +32,34 @@ public class LoginTest extends BaseTest {
                 "Invalid login should not reach dashboard!");
         System.out.println("✅ Invalid Login Test PASSED!");
     }
+
+    @Test
+    public void emptyUsernameTest() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login("", config.getProperty("password"));
+        Assert.assertFalse(
+                driver.getCurrentUrl().contains("dashboard"),
+                "Empty username should fail!");
+        System.out.println("✅ Empty Username Test PASSED!");
+    }
+
+    @Test
+    public void emptyPasswordTest() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login(config.getProperty("username"), "");
+        Assert.assertFalse(
+                driver.getCurrentUrl().contains("dashboard"),
+                "Empty password should fail!");
+        System.out.println("✅ Empty Password Test PASSED!");
+    }
+
+    @Test
+    public void emptyBothFieldsTest() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login("", "");
+        Assert.assertFalse(
+                driver.getCurrentUrl().contains("dashboard"),
+                "Empty fields should fail!");
+        System.out.println("✅ Empty Both Fields Test PASSED!");
+    }
 }
