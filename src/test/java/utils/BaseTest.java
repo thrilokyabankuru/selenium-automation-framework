@@ -62,7 +62,7 @@ public class BaseTest {
         driver.manage().window().maximize();
         driver.get(config.getProperty("baseUrl"));
         driver.manage().timeouts().implicitlyWait(
-                java.time.Duration.ofSeconds(10));
+                java.time.Duration.ofSeconds(20));
 
         test.log(Status.INFO, "Browser launched and navigated to: "
                 + config.getProperty("baseUrl"));

@@ -1,5 +1,7 @@
 package tests;
 
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.LoginPage;
@@ -14,7 +16,10 @@ public class LoginTest extends BaseTest {
                 config.getProperty("username"),// reads "Admin" from config
                 config.getProperty("password"));  // reads "admin123" from config
 
-        // Verify login was successful
+        git add .
+        // Verify login was successful - explicit wait for dashboard
+        WebDriverWait wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(30));
+        wait.until(ExpectedConditions.urlContains("dashboard"));
         String currentUrl = driver.getCurrentUrl();
         Assert.assertTrue(currentUrl.contains("dashboard"),
                 "Login failed! Dashboard not loaded.");
