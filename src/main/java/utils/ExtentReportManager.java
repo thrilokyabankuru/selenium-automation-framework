@@ -11,8 +11,10 @@ public class ExtentReportManager {
 
     public static ExtentReports getInstance() {
         if (extent == null) {
+            String timestamp = new java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss")
+                    .format(new java.util.Date());
             ExtentSparkReporter reporter = new ExtentSparkReporter(
-                    "reports/TestReport.html");
+                    "reports/TestReport_" + timestamp + ".html");
             reporter.config().setReportName("Selenium Test Report");
             reporter.config().setDocumentTitle("Test Results");
             extent = new ExtentReports();

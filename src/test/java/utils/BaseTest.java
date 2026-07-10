@@ -68,6 +68,18 @@ public class BaseTest {
                 + config.getProperty("baseUrl"));
     }
 
+    // Level 3 - Log every step with screenshot
+    public void logStep(String stepDescription) {
+        try {
+            String base64Screenshot = ((TakesScreenshot) driver)
+                    .getScreenshotAs(OutputType.BASE64);
+            test.log(Status.INFO, stepDescription)
+                    .addScreenCaptureFromBase64String(base64Screenshot);
+        } catch (Exception e) {
+            test.log(Status.INFO, stepDescription);
+        }
+    }
+
     @AfterMethod
     public void tearDown(ITestResult result) {
         // Check if test passed or failed
