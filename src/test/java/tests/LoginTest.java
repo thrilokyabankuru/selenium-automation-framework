@@ -16,7 +16,6 @@ public class LoginTest extends BaseTest {
                 config.getProperty("username"),// reads "Admin" from config
                 config.getProperty("password"));  // reads "admin123" from config
 
-        git add .
         // Verify login was successful - explicit wait for dashboard
         WebDriverWait wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(30));
         wait.until(ExpectedConditions.urlContains("dashboard"));
